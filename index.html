@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Galaxia Para Ti 🌌</title>
+    <!-- Google Fonts para tipografías bonitas -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Estilos personalizados (forzando actualización de caché) -->
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <!-- Contenedor del Universo 3D -->
+    <div id="canvas-container"></div>
+    
+    <!-- Texto encima del universo -->
+    <div class="ui-overlay">
+        <h1>Una Galaxia Para Ti</h1>
+        <p>En cada estrella verás nuestro amor...</p>
+    </div>
+
+    <!-- Modal con estilo cristal (Glassmorphism) para mostrar los mensajes -->
+    <div id="message-modal" class="hidden">
+        <div class="modal-content">
+            <button id="close-modal" title="Cerrar">&times;</button>
+            <h2 id="modal-title">Mensaje</h2>
+            <p id="modal-text"></p>
+        </div>
+    </div>
+
+    <!-- Librerías de 3D y Animación -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Lógica de nuestra aplicación -->
+    <script src="main.js"></script>
+</body>
+</html>

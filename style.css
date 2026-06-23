@@ -1,0 +1,171 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: radial-gradient(circle at center, #161625 0%, #0a0a10 100%);
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+}
+
+#canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+/* --- NUEVAS CLASES PARA LAS PALABRAS FLOTANTES --- */
+.floating-word {
+    position: absolute;
+    font-family: 'Dancing Script', cursive;
+    color: #e0f7fa;
+    pointer-events: none;
+    z-index: 5;
+    text-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+    white-space: nowrap;
+    user-select: none;
+    opacity: 0;
+    animation: floatWord infinite alternate ease-in-out;
+}
+
+@keyframes floatWord {
+    0% { transform: translateY(0px) scale(0.9); opacity: 0.1; }
+    50% { opacity: 0.6; }
+    100% { transform: translateY(-40px) scale(1.1); opacity: 0.1; }
+}
+/* ------------------------------------------------- */
+
+.ui-overlay {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+    width: 90%;
+}
+
+.ui-overlay h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4.5rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.ui-overlay p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    color: #e0f7fa; 
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#message-modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    background: rgba(10, 10, 15, 0.6);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+
+#message-modal.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-content {
+    background: rgba(20, 20, 30, 0.5);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 50px 40px;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.3);
+    transform: translateY(60px) scale(0.9);
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+#message-modal.active .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+.modal-content h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+.modal-content p {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    font-weight: 300;
+    color: #e0e0e0;
+}
+
+#close-modal {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 2.5rem;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+#close-modal:hover {
+    color: #18ffff;
+    transform: scale(1.2);
+}
+
+@media (max-width: 600px) {
+    .ui-overlay {
+        top: 5%;
+    }
+    .ui-overlay h1 {
+        font-size: 2.2rem;
+        margin-bottom: 5px;
+    }
+    .ui-overlay p {
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+    .modal-content {
+        padding: 30px 20px;
+        width: 95%;
+    }
+    .modal-content h2 {
+        font-size: 2rem;
+        margin-bottom: 15px;
+    }
+    .modal-content p {
+        font-size: 1.1rem;
+    }
+    #close-modal {
+        top: 10px;
+        right: 15px;
+        font-size: 2rem;
+    }
+}
